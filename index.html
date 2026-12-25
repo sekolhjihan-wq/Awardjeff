@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Gentleman Award 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #101d38;
+  --blue: #54749b;
+  --light: #dce8f4;
+  --cream: #f6f2e9;
+  --silver: #b9c5d4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--cream);
+  color: var(--navy);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 25px 18px 50px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 15%, #dce8f4 0, transparent 25%),
+    radial-gradient(circle at 90% 85%, #dce8f4 0, transparent 28%),
+    var(--cream);
+}
+
+.top {
+  max-width: 480px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.stamp {
+  border: 1px solid var(--navy);
+  border-radius: 50%;
+  padding: 10px;
+  transform: rotate(10deg);
+}
+
+.hero {
+  max-width: 480px;
+  margin: 65px auto 0;
+  text-align: center;
+  position: relative;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(43px, 12vw, 65px);
+  line-height: .98;
+  font-weight: 400;
+}
+
+h1 span {
+  color: var(--blue);
+  font-style: italic;
+}
+
+.subtitle {
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+  margin-top: 15px;
+  color: var(--blue);
+}
+
+.photo-area {
+  margin: 35px auto 25px;
+  width: min(270px, 80%);
+  position: relative;
+}
+
+.polaroid {
+  background: white;
+  padding: 12px 12px 45px;
+  box-shadow: 0 15px 35px #101d3820;
+  transform: rotate(-3deg);
+  transition: .4s;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-5px);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 285px;
+  object-fit: cover;
+  background: var(--light);
+}
+
+.caption {
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.sticker {
+  position: absolute;
+  font-size: 37px;
+  z-index: 2;
+}
+
+.star1 {
+  top: 5px;
+  right: -25px;
+  transform: rotate(15deg);
+}
+
+.star2 {
+  bottom: 25px;
+  left: -28px;
+  transform: rotate(-15deg);
+}
+
+.note {
+  max-width: 350px;
+  margin: 28px auto;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #53647c;
+}
+
+.main-btn {
+  display: block;
+  margin: 25px auto;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 16px 27px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  box-shadow: 5px 5px 0 var(--silver);
+  transition: .2s;
+}
+
+.main-btn:hover {
+  transform: translate(-2px,-2px);
+  box-shadow: 7px 7px 0 var(--silver);
+}
+
+.small {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-align: center;
+  color: #78869a;
+}
+
+/* AWARD */
+
+#award {
+  display: none;
+  padding: 40px 18px;
+  min-height: 100vh;
+  background: var(--navy);
+  color: var(--cream);
+  text-align: center;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(20px)}
+  to {opacity:1; transform:translateY(0)}
+}
+
+.award-card {
+  max-width: 420px;
+  margin: 35px auto;
+  padding: 35px 22px;
+  border: 1px solid #a9bdd6;
+  outline: 1px solid #a9bdd6;
+  outline-offset: -9px;
+  background: #192b4a;
+  position: relative;
+}
+
+.award-label {
+  letter-spacing: 4px;
+  font-size: 10px;
+  color: #b9cde2;
+}
+
+.award-card h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(37px, 10vw, 52px);
+  line-height: 1.05;
+  margin: 25px 0;
+  font-weight: 400;
+}
+
+.award-card h2 span {
+  color: #c6d8ed;
+  font-style: italic;
+}
+
+.trophy {
+  font-size: 55px;
+  margin: 15px 0;
+}
+
+.award-desc {
+  color: #c4d1e1;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.recipient {
+  font-family: 'Caveat', cursive;
+  font-size: 32px;
+  margin: 20px 0;
+  color: white;
+}
+
+.signature {
+  font-family: 'Caveat', cursive;
+  font-size: 25px;
+  margin-top: 30px;
+  color: #c6d8ed;
+}
+
+.date {
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+  color: #a9bdd6;
+}
+
+.back-btn {
+  background: transparent;
+  color: white;
+  border: 1px solid #b9cde2;
+  padding: 13px 22px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 15px;
+}
+
+.music-btn {
+  display: block;
+  margin: 15px auto;
+  border: 1px solid var(--blue);
+  color: var(--navy);
+  background: white;
+  border-radius: 30px;
+  padding: 12px 20px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #8290a3;
+  margin-top: 55px;
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  z-index: 10;
+  pointer-events: none;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(700deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<section class="page" id="home">
+
+  <div class="top">
+    <div>✳ THE BIRTHDAY CLUB</div>
+    <div class="stamp">NO. 01</div>
+  </div>
+
+  <div class="hero">
+
+    <div class="eyebrow">A SPECIAL DAY FOR SOMEONE SPECIAL</div>
+
+    <h1>HEY,<br><span>Birthday Boy!</span></h1>
+
+    <div class="subtitle">
+      today is all about you.
+    </div>
+
+    <div class="photo-area">
+      <div class="sticker star1">✦</div>
+      <div class="sticker star2">✧</div>
+
+      <div class="polaroid">
+        <!-- GANTI FOTO DI SINI -->
+        <img src="boyfriend.jpg" alt="Birthday Boy">
+        <div class="caption">my favorite gentleman ♡</div>
+      </div>
+    </div>
+
+    <div class="note">
+      Someone very special deserves a very special award.
+      And today, we have something for you.
+    </div>
+
+    <button class="main-btn" onclick="openAward()">
+      CLAIM YOUR AWARD → 
+    </button>
+
+    <div class="small">PLEASE ACCEPT THIS LITTLE SURPRISE ♡</div>
+
+  </div>
+
+  <footer>MADE WITH LOVE · JUST FOR YOU</footer>
+
+</section>
+
+
+<section id="award">
+
+  <div class="eyebrow" style="color:#b9cde2">
+    ✦ OFFICIAL BIRTHDAY RECOGNITION ✦
+  </div>
+
+  <div class="award-card">
+
+    <div class="award-label">THIS CERTIFICATE IS PROUDLY PRESENTED TO</div>
+
+    <div class="trophy">🏆</div>
+
+    <h2>THE BEST<br><span>GENTLEMAN</span><br>IN THE WORLD</h2>
+
+    <div class="award-desc">
+      For being incredibly kind, thoughtful,
+      and simply one of a kind.
+      <br><br>
+      This award is given to:
+    </div>
+
+    <div class="recipient" id="hisName">
+      My Favorite Boy
+    </div>
+
+    <div class="award-label">CATEGORY: ONE IN A MILLION</div>
+
+    <div class="signature">with love, always ♡</div>
+
+    <div class="date" id="birthdayDate">
+      YOUR SPECIAL DAY
+    </div>
+
+  </div>
+
+  <button class="music-btn" onclick="toggleMusic()">
+    ♫ PLAY OUR SOUNDTRACK
+  </button>
+
+  <audio id="music" loop>
+    <source src="slut.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="back-btn" onclick="goBack()">
+    ← BACK TO THE BEGINNING
+  </button>
+
+  <footer style="color:#b9cde2">
+    THE GENTLEMAN AWARDS · EST. WITH LOVE
+  </footer>
+
+</section>
+
+
+<script>
+
+// EDIT NAMA PACAR DI SINI
+const boyfriendName = "MY FAVORITE BOY";
+
+// EDIT TANGGAL ULANG TAHUN DI SINI
+const birthday = "25 DECEMBER 2026";
+
+document.getElementById("hisName").textContent = boyfriendName;
+document.getElementById("birthdayDate").textContent = birthday;
+
+function openAward() {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("award").style.display = "block";
+
+  window.scrollTo(0, 0);
+  confetti();
+}
+
+function goBack() {
+  document.getElementById("award").style.display = "none";
+  document.getElementById("home").style.display = "block";
+
+  window.scrollTo(0, 0);
+}
+
+function toggleMusic() {
+  const music = document.getElementById("music");
+  const button = document.querySelector(".music-btn");
+
+  if (music.paused) {
+    music.play();
+    button.textContent = "♫ PAUSE OUR SOUNDTRACK";
+  } else {
+    music.pause();
+    button.textContent = "♫ PLAY OUR SOUNDTRACK";
+  }
+}
+
+function confetti() {
+  const symbols = ["✦", "✧", "★", "♡", "✳"];
+  const colors = ["#dce8f4", "#a9bdd6", "#ffffff", "#54749b"];
+
+  for (let i = 0; i < 35; i++) {
+    const piece = document.createElement("div");
+
+    piece.className = "confetti";
+    piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.color = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.fontSize = (12 + Math.random() * 18) + "px";
+    piece.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 5000);
+  }
+}
+
+</script>
+
+</body>
+</html>
